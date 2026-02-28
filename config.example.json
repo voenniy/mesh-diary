@@ -1,0 +1,28 @@
+{
+  "socks_proxy": "127.0.0.1:1080",
+  "timezone": "Europe/Moscow",
+  "children": {
+    "child1": {
+      "display_name": "Имя",
+      "aliases": ["алиас1", "алиас2"],
+      "token": "",
+      "student_id": "",
+      "profile_id": "",
+      "person_id": "",
+      "contract_id": "",
+      "refresh_token": "",
+      "client_id": "",
+      "client_secret": ""
+    },
+    "child2": {
+      "display_name": "Имя2",
+      "aliases": ["алиас3"],
+      "token": "USE_PARENT",
+      "student_id": "",
+      "profile_id": "",
+      "person_id": "",
+      "contract_id": "",
+      "parent": "child1"
+    }
+  }
+}

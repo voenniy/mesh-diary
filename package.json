@@ -1,0 +1,14 @@
+{
+  "name": "mesh-diary",
+  "version": "1.0.0",
+  "description": "CLI для электронного дневника МЭШ (school.mos.ru)",
+  "type": "module",
+  "main": "lib/api.js",
+  "bin": {
+    "mesh": "./cli.js"
+  },
+  "dependencies": {
+    "socks": "^2.8.0",
+    "undici": "^7.0.0"
+  }
+}

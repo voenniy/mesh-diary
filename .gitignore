@@ -1,0 +1,4 @@
+config.json
+children.md
+node_modules/
+*.log
