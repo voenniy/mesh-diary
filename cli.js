@@ -161,6 +161,7 @@ async function main() {
         ? [resolveChild(cfg, childName)[0]]
         : Object.keys(cfg.children);
       const refreshed = new Set();
+      const failed = new Set();
       for (const key of keysToRefresh) {
         const child = cfg.children[key];
         let sourceKey, source;
@@ -175,7 +176,14 @@ async function main() {
             console.log(`${child.display_name}: уже обновлён (через ${cfg.children[sourceKey].display_name})`);
           continue;
         }
-        refreshed.add(sourceKey);
+        if (failed.has(sourceKey)) {
+          if (sourceKey !== key)
+            console.log(`${child.display_name}: ❌ зависит от ${cfg.children[sourceKey].display_name} (рефреш не удался)`);
+          continue;
+        }
+        const sourceName = cfg.children[sourceKey].display_name;
+        const childName2 = child.display_name;
+        const prefix = sourceKey !== key ? `${childName2} (через ${sourceName})` : sourceName;
         const result = await refreshMeshToken({
           refreshToken: source.refresh_token,
           clientId: source.client_id,
@@ -183,12 +191,14 @@ async function main() {
           fetch: f,
         });
         if (result) {
+          refreshed.add(sourceKey);
           cfg.children[sourceKey].token = result.token;
           cfg.children[sourceKey].refresh_token = result.refreshToken;
           saveConfig(CONFIG_PATH, cfg);
-          console.log(`${cfg.children[sourceKey].display_name}: токен обновлён`);
+          console.log(`${prefix}: токен обновлён`);
         } else {
-          console.log(`${cfg.children[sourceKey].display_name}: рефреш не удался`);
+          failed.add(sourceKey);
+          console.log(`${prefix}: ❌ рефреш не удался`);
         }
       }
       break;

@@ -37,7 +37,7 @@ node {baseDir}/cli.js children                        # список детей 
 Когда просят расписание на неделю, генерируй картинку на 5 дней (пн-пт):
 
 ```bash
-python3 /root/clawd/scripts/schedule_image.py <ребёнок> 5
+python3 /home/petya/clawd/scripts/schedule_image.py <ребёнок> 5
 ```
 
 Скрипт выводит путь к PNG. Отправь его как изображение через message tool.
@@ -54,9 +54,13 @@ python3 /root/clawd/scripts/schedule_image.py <ребёнок> 5
 
 ## Ошибки
 
-- `API 401` — токен протух. Авто-рефреш должен сработать, но если не помогло — нужен повторный логин: `node {baseDir}/cli.js login <ребёнок>`
+- `API 401` — токен протух. Авто-рефреш должен сработать сам; если нет, запусти вручную: `node {baseDir}/cli.js refresh`
+- `invalid_client` в `refresh.log` — привязка клиента к учётке аннулирована, нужен полный логин с СМС: `node {baseDir}/cli.js login <ребёнок>`
+- `access_denied` в `refresh.log` — истекла SSO-сессия mos.ru. Не страшно: основной путь обновления от неё не зависит
 - `Конфиг не найден` — `node {baseDir}/cli.js setup`
 
 ## Конфигурация
 
-Конфиг: `{baseDir}/config.json`. Токены обновляются автоматически через refresh_token (крон + авто-рефреш по 401).
+Конфиг: `{baseDir}/config.json`. Mesh-токен живёт 24 часа и обновляется автоматически
+(крон каждый час + авто-рефреш по 401) через `grant_type=client_credentials` — без СМС.
+Полный логин требуется редко, только при `invalid_client`.
